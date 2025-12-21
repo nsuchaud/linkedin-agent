@@ -1,8 +1,8 @@
 import os
 try:
-    from openai import OpenAI
+    import google.generativeai as genai
 except ImportError:
-    OpenAI = None
+    genai = None
 
 def create_fiche(raw_file_path, url, output_dir="data/fiches"):
     """
@@ -27,12 +27,13 @@ def create_fiche(raw_file_path, url, output_dir="data/fiches"):
 
     print(f"  - Enriching {filename}...")
     
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key or not OpenAI:
-        print("  ❌ OpenAI API key missing or library not found.")
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key or not genai:
+        print("  ❌ GEMINI_API_KEY not set or library not found.")
         return None
 
-    client = OpenAI(api_key=api_key)
+    genai.configure(api_key=api_key)
+    model = genai.GenerativeModel('gemini-2.0-flash-exp')
     
     prompt = f"""
     You are an expert analyst. Create a structured "Fiche de Veille" from the following text.
@@ -61,14 +62,8 @@ def create_fiche(raw_file_path, url, output_dir="data/fiches"):
     """
 
     try:
-        response = client.chat.completions.create(
-            model="gpt-4o", # Efficient model
-            messages=[
-                {"role": "system", "content": "You are a precise technical analyst assistant."},
-                {"role": "user", "content": prompt}
-            ]
-        )
-        fiche_content = response.choices[0].message.content
+        response = model.generate_content(prompt)
+        fiche_content = response.text
         
         with open(output_path, "w", encoding="utf-8") as f:
             f.write(fiche_content)

@@ -1,11 +1,9 @@
 import os
-
-import os
 from src.tone_analyzer import get_tone_prompt
 try:
-    from openai import OpenAI
+    import google.generativeai as genai
 except ImportError:
-    OpenAI = None
+    genai = None
 
 def generate_posts(fiche_paths):
     """
@@ -14,11 +12,12 @@ def generate_posts(fiche_paths):
     if not fiche_paths:
         return "No fiches provided."
     
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key or not OpenAI:
-       return "⚠️ Error: Config missing."
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key or not genai:
+       return "⚠️ Error: GEMINI_API_KEY not set or library not found."
 
-    client = OpenAI(api_key=api_key)
+    genai.configure(api_key=api_key)
+    model = genai.GenerativeModel('gemini-2.0-flash-exp')
     tone_prompt = get_tone_prompt()
     
     generated_content = "# Weekly LinkedIn Posts\n\n"
@@ -48,14 +47,8 @@ def generate_posts(fiche_paths):
         """
         
         try:
-            response = client.chat.completions.create(
-                model="gpt-4o",
-                messages=[
-                    {"role": "system", "content": "You are a LinkedIn content star."},
-                    {"role": "user", "content": prompt}
-                ]
-            )
-            post_text = response.choices[0].message.content
+            response = model.generate_content(prompt)
+            post_text = response.text
             generated_content += f"## Post {i+1} (Source: {os.path.basename(fpath)})\n\n{post_text}\n\n---\n\n"
             
         except Exception as e:
