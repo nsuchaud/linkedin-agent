@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Content Agent - Preview</title>
+    <style>
+        :root {
+            --primary: #0a66c2;
+            --success: #057642;
+            --error: #cc1016;
+            --bg: #f3f2ef;
+            --card-bg: #ffffff;
+            --text: #000000;
+            --text-secondary: #666666;
+            --border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #004182 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .url-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .url-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #004182;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(10, 102, 194, 0.3);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn-success:hover {
+            background: #046639;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(5, 118, 66, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--text-secondary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-secondary:hover {
+            background: #555555;
+        }
+
+        .fiche-content,
+        .post-content {
+            background: #f8f9fa;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+
+        .fiche-content pre,
+        .post-content pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .tone-selector {
+            margin: 1.5rem 0;
+        }
+
+        .tone-selector label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .tone-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .tone-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .footer {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            text-align: center;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+
+        .demo-note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            color: #856404;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>🚀 LinkedIn Content Agent</h1>
+            <p>Transform URLs into engaging LinkedIn posts</p>
+        </header>
+
+        <main class="container">
+            <div class="demo-note">
+                ℹ️ <strong>Static Preview</strong> - This is a visual preview of the interface. To use the full
+                application, run the backend and frontend servers.
+            </div>
+
+            <!-- URL Input Section -->
+            <section class="card">
+                <h2>📎 Add URL</h2>
+                <div class="input-group">
+                    <input type="url" value="https://www.linkedin.com/posts/example..." class="url-input"
+                        placeholder="https://example.com/article" />
+                    <button class="btn btn-primary">
+                        🔍 Analyze
+                    </button>
+                </div>
+            </section>
+
+            <!-- Fiche Display -->
+            <section class="card">
+                <h2>📄 Fiche de Veille</h2>
+                <div class="fiche-content">
+                    <pre># AI Strategy Playbooks from Leading Companies
+
+## Veille
+AI Strategy, Enterprise AI, Digital Transformation, McKinsey, BCG, Google, Microsoft
+
+## Résumé
+Cette collection présente 10 playbooks stratégiques essentiels sur l'IA provenant des plus grandes entreprises de conseil et de technologie. Ces ressources offrent des frameworks pratiques pour implémenter l'IA en entreprise, couvrant la gouvernance, l'adoption organisationnelle, et la mesure du ROI.
+
+Les playbooks incluent des insights de Google, Microsoft, BCG, McKinsey et d'autres leaders du secteur, offrant une vision complète des meilleures pratiques actuelles.
+
+## Points Clés
+• 10 playbooks stratégiques de sources premium
+• Focus sur l'implémentation pratique en entreprise
+• Frameworks de gouvernance et d'adoption
+• Méthodes de mesure du ROI
+• Cas d'usage concrets et retours d'expérience
+
+## Analyse
+Ces ressources sont cruciales pour les leaders qui cherchent à dépasser le "hype" de l'IA et à construire une stratégie solide. La diversité des sources (conseil, tech, recherche) offre une perspective équilibrée entre vision stratégique et exécution opérationnelle.</pre>
+                </div>
+
+                <div class="tone-selector">
+                    <label for="tone">🎨 Choose Tone of Voice:</label>
+                    <select id="tone" class="tone-select">
+                        <option value="default">Professional & Engaging</option>
+                        <option value="technical">Technical Expert</option>
+                        <option value="storytelling">Storytelling</option>
+                        <option value="provocative">Provocative & Bold</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-success">
+                    ✨ Generate LinkedIn Post
+                </button>
+            </section>
+
+            <!-- Post Display -->
+            <section class="card">
+                <h2>📱 LinkedIn Post</h2>
+                <div class="post-content">
+                    <pre>🎯 Vous voulez réussir avec l'IA ? Arrêtez le hype. Commencez par la stratégie.
+
+J'ai compilé 10 playbooks stratégiques des leaders mondiaux :
+→ Google, Microsoft, BCG, McKinsey
+
+Ce qui m'a frappé ? Tous convergent sur 3 points :
+
+1️⃣ La gouvernance avant la technologie
+Sans framework clair, même la meilleure IA échoue.
+
+2️⃣ L'adoption organisationnelle est le vrai défi
+70% des projets IA échouent à cause de la résistance au changement, pas de la tech.
+
+3️⃣ Le ROI se mesure en impact business, pas en modèles déployés
+Les métriques techniques ne paient pas les factures.
+
+💡 Mon conseil : Commencez petit, mesurez tout, scalez ce qui marche.
+
+Ces playbooks ne sont pas de la théorie. Ce sont des frameworks testés par les plus grandes entreprises du monde.
+
+📚 Quelle est votre plus grande difficulté dans l'adoption de l'IA en entreprise ?
+
+#IA #StratégieDigitale #Transformation #Leadership #Innovation</pre>
+                </div>
+                <button class="btn btn-secondary">
+                    📋 Copy to Clipboard
+                </button>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by AI • Built with ❤️</p>
+        </footer>
+    </div>
+</body>
+
+</html>
